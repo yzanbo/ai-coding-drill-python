@@ -32,11 +32,11 @@
    - `.claude/rules/frontend.md`（フロント全般の実装契約）
    - `.claude/rules/frontend-component.md`（コンポーネント単位の実装契約、本ファイル §E + §G を機械可読版にしたもの）
    - `.claude/rules/frontend-hooks.md`（フック単位の実装契約、本ファイル §F + §G を機械可読版にしたもの）
-   - `.claude/CLAUDE.md`（「ルールファイルの管理」リストに上記 3 ファイルが列挙されていること）
+   - `AGENTS.md`（「ルールファイルの管理」リストに上記 3 ファイルが列挙されていること）
    - `apps/web/biome.jsonc` / `apps/web/knip.config.ts`（生成物パスの除外設定）
    - `docs/requirements/5-roadmap/01-roadmap.md`（本フェーズに該当する行の状態列とリンク列）
-3. **新規ブランチを切ってから作業する**：[CLAUDE.md: ブランチ運用](../../../../.claude/CLAUDE.md#ブランチ運用) に従い、`feature/web/frontend-layers`（または同等の `feature/web/<名前>`）で作業する。`main` で直接作業しない。
-4. **コミット・PR 作成は明示指示があるまで行わない**：[CLAUDE.md: Git 操作の禁止](../../../../.claude/CLAUDE.md#git-操作の禁止) に従い、`git add` / `git commit` / `git push` / PR 作成はユーザーから明示指示が出るまで保留する。ファイル作成・編集は自動で進めてよい。
+3. **新規ブランチを切ってから作業する**：[AGENTS.md: ブランチ運用](../../../../AGENTS.md#ブランチ運用) に従い、`feature/web/frontend-layers`（または同等の `feature/web/<名前>`）で作業する。`main` で直接作業しない。
+4. **コミット・PR 作成は明示指示があるまで行わない**：[AGENTS.md: Git 操作の禁止](../../../../AGENTS.md#git-操作の禁止) に従い、`git add` / `git commit` / `git push` / PR 作成はユーザーから明示指示が出るまで保留する。ファイル作成・編集は自動で進めてよい。
 5. **初期状態のばらつきに対する方針**：
    - 想定フォルダが存在しない → 作る
    - 想定フォルダが存在し中身が空 → README を入れる
@@ -44,7 +44,7 @@
    - `.claude/rules/frontend.md` に旧セクション（旧 §型の命名規則 / 旧 §コーディングルール内の `index.ts` 禁止条項 等）が残っている → §決定値 / §C / §D を実装契約セクション側に集約し、旧セクションを刈り込む（手順 4-1 が SSoT）
    - `.claude/rules/frontend-component.md` が存在しない、または `§E` と矛盾する → §E を機械可読版に展開して作成 or 書き換える（手順 4-2 が SSoT）
    - `.claude/rules/frontend-hooks.md` が存在しない、または `§F` と矛盾する → §F を機械可読版に展開して作成 or 書き換える（手順 4-3 が SSoT）
-   - `.claude/CLAUDE.md` の「ルールファイルの管理」リストに 3 ファイル（`frontend.md` / `frontend-component.md` / `frontend-hooks.md`）が揃っていない → 追加する
+   - `AGENTS.md` の「ルールファイルの管理」リストに 3 ファイル（`frontend.md` / `frontend-component.md` / `frontend-hooks.md`）が揃っていない → 追加する
    - `apps/web/biome.jsonc` / `apps/web/knip.config.ts` に旧パス（`src/app/__generated__` / `src/lib/api/**`）が残っている → §A の `src/__generated__/` に揃える（手順 5 が SSoT）
 6. **完了後に検証コマンドを必ず流す**：`mise run web:lint` / `mise run web:typecheck` / `mise run web:knip` を順に実行し、3 つすべて clean になることを確認する。失敗があれば修正して再実行（ユーザーに投げ返さない）
 7. **「書き換える」「削除する」「追加する」「リネームする」の解釈**：本ドキュメント中のこれらの動詞は、すべて**最終状態を §決定値 に合わせる作業**を指す。**初期状態がどうであれ、最終的に §決定値 と一致していればよい**：
@@ -277,7 +277,7 @@ find apps/web/src -name "use-foo*"             # ファイル名 / フォルダ�
 **書き方の規約**：
 
 - **コード片の扱い**：人間向けに概念ベースで書く。コード片は Claude 用 rules ファイル（`frontend.md` / `frontend-component.md` / `frontend-hooks.md`）に集約する。命名規則の具体例（Zod スキーマの型 export 等）が説明に必要な場合は短いコード片を含めてよい
-- **専門用語の扱い**：[コメントスタイル](../../../../.claude/CLAUDE.md#コメントの書き方) に従い、SSoT / hydration / Server Component 等の専門用語は使わず平易な日本語で書く
+- **専門用語の扱い**：[コメントスタイル](../../../../AGENTS.md#コメントの書き方) に従い、SSoT / hydration / Server Component 等の専門用語は使わず平易な日本語で書く
 
 **最終状態で存在すべき README**（全 15 ファイル）：
 
@@ -419,7 +419,7 @@ F. **API クライアントセクション**（例：`## API クライアント`
 ### 4-4. 共通の最終状態
 
 - 上記 3 ファイル（`frontend.md` / `frontend-component.md` / `frontend-hooks.md`）が [claude-rules-authoring.md](../../../../.claude/rules/claude-rules-authoring.md) の書き方規約に従っている（リンクではなく直接記載、表 / 箇条書きで列挙、本拠地がある場合は冒頭でリードを付ける）
-- `.claude/CLAUDE.md` の「ルールファイルの管理」リストに上記 3 ファイルすべてが列挙されている
+- `AGENTS.md` の「ルールファイルの管理」リストに上記 3 ファイルすべてが列挙されている
 
 **完了基準**：
 
@@ -428,7 +428,7 @@ F. **API クライアントセクション**（例：`## API クライアント`
 - `frontend-hooks.md` に §1〜§6 + フック命名表（CRUD / UI 状態）が揃っている
 - import 方向表に 5 レイヤすべてが行として並ぶ
 - 既存の重複（旧 §型の命名規則 / §コーディングルール内の `index.ts` 禁止条項 / §コロケーション原則 §ファイル配置の単一ファイル可表現）は実装契約セクション側に統合され、旧セクションには運用細則のみ残る
-- `CLAUDE.md` の「ルールファイルの管理」リストに `frontend-component.md` と `frontend-hooks.md` が追加されている
+- `AGENTS.md` の「ルールファイルの管理」リストに `frontend-component.md` と `frontend-hooks.md` が追加されている
 
 ---
 

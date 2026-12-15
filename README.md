@@ -279,7 +279,7 @@ commitlint.config.mjs          コミットメッセージ規約
 - Trunk-based + `feature/<scope>/<short-name>`、リリースはタグ管理
 - コミットは Conventional Commits 形式（`feat(api): ...` 等）、commitlint で機械検証（[ADR 0029](docs/adr/0029-commit-scope-convention.md)）
 - `mise run bootstrap` で lefthook が pre-commit / commit-msg を自動セットアップ
-- 詳細は [.claude/CLAUDE.md](.claude/CLAUDE.md)
+- 詳細は [AGENTS.md](AGENTS.md)
 
 ---
 

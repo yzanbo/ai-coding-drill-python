@@ -73,7 +73,7 @@ git show <sha2> --stat --format=fuller
 - **パフォーマンス**：レイヤ別観点を参照
 - **テスト容易性**：mockable か / 副作用が境界に閉じているか / 純粋関数に切り出せるか
 - **保守性**：将来の拡張で破綻しないか / hardcode list の増殖 / コメントの陳腐化リスク
-- **ドキュメント整合**：実装と requirements / ADR / CLAUDE.md / `.env.example` / README の drift
+- **ドキュメント整合**：実装と requirements / ADR / AGENTS.md / `.env.example` / README の drift
 - **コミット粒度**：同 PR 内で「前の commit を覆す変更」がないか（純メリットでは無駄）
 
 #### レイヤ別観点
@@ -144,7 +144,7 @@ git show <sha2> --stat --format=fuller
 - HTML コメント保持ルール：`4-features/<name>.md` 等の `<!-- -->` ブロックは CLAUDE が将来の更新時に読む裏ルール。本文整理でまとめて削除していないか
 - ファイル冒頭規約（`.claude/rules/docs-rules.md` §7）：参照系は「守備範囲」quote ブロック / フェーズ系（`5-roadmap/r0-setup/<phase>.md` 等）は `## このフェーズで何ができるようになるか` H2 セクションで始まっているか
 - 5 バケット間の重複ペア（docs-rules.md §5）：02-architecture（責務）vs 05-runtime-stack（技術名）/ 05-runtime-stack vs 06-dev-workflow（開発フロー）/ 3-cross-cutting（横断方針）vs 4-features（機能個別詳細）の境界が混ざっていないか
-- 内部 ID 形式の使い分け（CLAUDE.md 絶対ルール）：`#数字` は GitHub PR/Issue 専用で、要件・タスク・機能の内部 ID には `R0-2` / `R1-1` / 機能 path（例：`authentication`）を使う。混同で誤自動リンクが起きていないか
+- 内部 ID 形式の使い分け（AGENTS.md 絶対ルール）：`#数字` は GitHub PR/Issue 専用で、要件・タスク・機能の内部 ID には `R0-2` / `R1-1` / 機能 path（例：`authentication`）を使う。混同で誤自動リンクが起きていないか
 - ADR 双方向リンク（docs-rules.md §2）：運用ルール型 ADR は本文 ↔ 要件 .md / 機械強制設定（`commitlint.config.mjs` / `apps/web/.syncpackrc.ts` 等）への双方向リンクが張られているか
 
 #### 指摘の書き方
@@ -327,7 +327,7 @@ git show <sha2> --stat --format=fuller
    - 特に **import 方向 / レイヤ責務 / 命名規則** を全ファイルでチェック
    - 「使うライブラリ」リストと実依存（`pyproject.toml` / `package.json` / `go.mod`）の乖離
 
-8. **CLAUDE.md / MEMORY.md との整合**
+8. **AGENTS.md / MEMORY.md との整合**
    - 「絶対ルール」「コーディング規約」「コメントの書き方」に違反していないか
    - 過去の feedback memory（`~/.claude/projects/<slug>/memory/`）と矛盾していないか
 
@@ -506,7 +506,7 @@ PR 単体では現れず、複数コミットを通して見える指摘をま�
 - **対応の優先度を時間軸で表現しない**：「次スプリント」「R7 以降」等は除外（優先度は Critical / High / Medium / Low の重大度で表現）
 - **スコープ外を「対応不要」と即断しない**：スコープ外でも純メリットで対応すべきものは「対応すべき [スコープ外]」として出す（PR で対応するか、フォロー PR / Issue を切るかは別判断）
 - **「LGTM」だけで終わらせない**：対応すべき指摘がゼロでも「対応不要」の理由を列挙して網羅性を担保
-- **生成 AI 文言を入れない**（CLAUDE.md「絶対ルール」）
+- **生成 AI 文言を入れない**（AGENTS.md「絶対ルール」）
 
 ## 関連
 

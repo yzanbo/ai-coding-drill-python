@@ -25,7 +25,7 @@
 - **数値 ID（旧 `F-XX` 形式）は採番しない**：path 自体が安定参照子になる（例：「authentication」「problem-generation」が ID 相当）。詳細な根拠は [.claude/rules/docs-rules.md](../../../.claude/rules/docs-rules.md) §3 を参照
 - **alphabetical sort で関連ファイルが並ぶ**：同ドメインの複数ファイルは prefix で集まる（`problem-*` で並ぶ）
 - 10+ ドメインに広がってきたらサブディレクトリ復活を検討（現状はフラットで十分）
-- 新規作成は [`/new-requirements`](../../../.claude/CLAUDE.md) カスタムコマンド経由を推奨
+- 新規作成は [`/new-requirements`](../../../AGENTS.md) カスタムコマンド経由を推奨
 
 ---
 

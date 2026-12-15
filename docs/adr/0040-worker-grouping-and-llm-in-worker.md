@@ -107,7 +107,7 @@ apps/
 - **複数 Worker への拡張性**：将来 `apps/workers/analysis/` / `apps/workers/benchmark/` 等を同じパターンで追加可能
 - **Go module の独立**：各 Worker が独立 deploy 可能、依存巻き込みなし。例：generation で重量級 LLM SDK を使っても grading に影響しない
 - **視認性**：「Worker 群」が apps/workers/ 配下にまとまる、apps/ 直下の列挙時にノイズが減る
-- **CLAUDE.md「規模に応じた選定」と整合**：単一 Go module + cmd/<name>/ パターン（apps/worker/cmd/grading 等）は本プロジェクト規模ではオーバー、独立 module の方が独立性が高く採用市場価値（マイクロサービス的設計）も示せる
+- **AGENTS.md「規模に応じた選定」と整合**：単一 Go module + cmd/<name>/ パターン（apps/worker/cmd/grading 等）は本プロジェクト規模ではオーバー、独立 module の方が独立性が高く採用市場価値（マイクロサービス的設計）も示せる
 
 ### 4. プロンプトを Worker 内に閉じる利点
 

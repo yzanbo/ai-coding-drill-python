@@ -26,7 +26,7 @@ argument-hint: "(省略可) backend / frontend / worker / fullstack"
 
 - [README.md](../../../README.md) — ハイライト・技術スタック・クイックスタート
 - [SYSTEM_OVERVIEW.md](../../../SYSTEM_OVERVIEW.md) — 物理配置・コンポーネント責務・ジョブの流れ
-- [.claude/CLAUDE.md](../../CLAUDE.md) — 開発フロー・コマンド・規約
+- [AGENTS.md](../../../AGENTS.md) — 開発フロー・コマンド・規約
 - [01-overview.md](../../../docs/requirements/1-vision/01-overview.md) — プロジェクトの目的・ターゲット
 
 説明すべき内容：
@@ -63,7 +63,7 @@ argument-hint: "(省略可) backend / frontend / worker / fullstack"
 
 ### 5. 開発ワークフローの説明
 
-[.claude/CLAUDE.md: 開発ワークフロー](../../CLAUDE.md) をもとに、要件駆動の開発フローを説明する：
+[AGENTS.md: 開発ワークフロー](../../../AGENTS.md) をもとに、要件駆動の開発フローを説明する：
 
 ```
 /new-requirements → /backend-implement → /backend-test

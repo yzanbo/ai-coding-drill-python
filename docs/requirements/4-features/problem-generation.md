@@ -29,7 +29,7 @@ LLM に問題本文・入出力例・テストケース・模範解答を生成�
 
 ## ビジネスルール
 
-- **LLM の出力をそのまま信用しない**：必ずサンドボックス検証 + Judge を通したものだけを保存（→ [CLAUDE.md](../../../.claude/CLAUDE.md) 設計思想）
+- **LLM の出力をそのまま信用しない**：必ずサンドボックス検証 + Judge を通したものだけを保存（→ [AGENTS.md](../../../AGENTS.md) 設計思想）
 - **生成と Judge は別プロバイダ・別モデル**：自己評価バイアス回避（→ [ADR 0008](../../adr/0008-custom-llm-judge.md)）。**MVP（R1〜R2 ベンチマーク開始前）は Gemini 単独で例外保留**、R2 ベンチマーク開始時に切替（→ [ADR 0049](../../adr/0049-initial-llm-model-selection.md)）
 - **モデル段階利用**：初回は低コスト・高速モデル、再生成時に上位モデル、Judge は中位モデル（→ [03-llm-pipeline.md: コスト最適化](../2-foundation/03-llm-pipeline.md#コスト最適化)）
 - **同一プロンプトの結果は Redis キャッシュで再利用**（TTL 7 日、`prompt_hash` をキー）。**実装は R2「モデル段階利用 + プロンプトキャッシュ + Redis レスポンスキャッシュ」で対応予定**（R1-3 では `prompt_hash` 計算と `cache_hit` slog フィールドだけ先行整備済、Redis 連携は未実装のため値は常に `false`、→ [01-roadmap.md](../5-roadmap/01-roadmap.md#next次スプリント候補すべて-r2)）

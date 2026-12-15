@@ -312,7 +312,7 @@ fix: typo
 
 1. `commitlint.config.mjs` の `scope-enum` を更新（**SSoT、ここを更新しないと CI で弾かれない**）
 2. 上記「領域 scope」表に行を追加
-3. CLAUDE.md / CONTRIBUTING.md 等の補助ドキュメントは本セクションへのリンクで足りるため、原則更新不要（リンクが正しく追従していれば自動同期する）
+3. AGENTS.md / CONTRIBUTING.md 等の補助ドキュメントは本セクションへのリンクで足りるため、原則更新不要（リンクが正しく追従していれば自動同期する）
 
 ---
 

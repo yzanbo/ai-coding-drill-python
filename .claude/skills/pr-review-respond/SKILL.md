@@ -67,7 +67,7 @@ argument-hint: "（引数なし、直前のレビュー出力 or 指摘リスト
 - **対応しない（YAGNI）**：将来必要になるかもしれないが現状で根拠が薄い
 - **対応しない（受容済みトレードオフ）**：ADR / 規約で既に judgment 済み
 - **対応しない（過去 commit / retroactive 不可）**：履歴系の指摘
-- **対応しない（プロジェクト方針整合）**：CLAUDE.md / MEMORY.md / `.claude/rules/` の方針通り
+- **対応しない（プロジェクト方針整合）**：AGENTS.md / MEMORY.md / `.claude/rules/` の方針通り
 - **対応しない（別 PR で対応済み / 確定）**：ユーザー指示で別 PR スコープ確定済み
 
 #### 出力例
@@ -115,8 +115,8 @@ argument-hint: "（引数なし、直前のレビュー出力 or 指摘リスト
    - Frontend: `mise run web:lint` / `mise run web:typecheck` / `mise run web:test`
    - Worker: `mise run worker:<name>:lint` / `mise run worker:<name>:test`
 4. **drift 発生時は artifact 再生成**：OpenAPI / job-schemas / Hey API
-5. **git add → git commit**：CLAUDE.md コミットメッセージ規約に従う（WHAT / WHY / HOW / 影響範囲、日本語、AI 生成文言禁止）
-6. **lefthook の pre-commit / commit-msg をパス**：失敗したら fix し直して **新規 commit**（amend は CLAUDE.md で禁止）
+5. **git add → git commit**：AGENTS.md コミットメッセージ規約に従う（WHAT / WHY / HOW / 影響範囲、日本語、AI 生成文言禁止）
+6. **lefthook の pre-commit / commit-msg をパス**：失敗したら fix し直して **新規 commit**（amend は AGENTS.md で禁止）
 
 ### 4. 実装中の追加指摘 / 仕分け再判断
 
@@ -162,7 +162,7 @@ argument-hint: "（引数なし、直前のレビュー出力 or 指摘リスト
 5. **ステータス節**
 6. **ADR**
 7. **`.claude/rules/`**
-8. **CLAUDE.md / MEMORY.md**
+8. **AGENTS.md / MEMORY.md**
 
 #### drift 発見時の判断
 
@@ -253,8 +253,8 @@ drift X: <内容>
 - **工数を仕分け軸に使わない**：「時間がない」で skip するのは禁止（純メリットのみ）
 - **要件整合チェックをスキップしない**：実装を変えた以上、必ず drift を洗う
 - **要件側を勝手に全部書き換えない**：要件側の修正は提案ベース、実施可否はユーザー確認またはスコープ明示
-- **AI 生成文言を入れない**（CLAUDE.md「絶対ルール」）
-- **commit を amend / 強制 push しない**（CLAUDE.md Git 操作禁止事項）
+- **AI 生成文言を入れない**（AGENTS.md「絶対ルール」）
+- **commit を amend / 強制 push しない**（AGENTS.md Git 操作禁止事項）
 - **`git add -A` / `git add .` を使わない**：明示パスで add する
 
 ## 関連

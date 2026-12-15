@@ -22,7 +22,7 @@
 - **pip-audit**：`uv.lock` の脆弱性スキャン（→ [ADR 0035](./0035-uv-for-python-package-management.md)）
 - **deptry**：未使用 / 未宣言 / transitive 依存の検出（Knip の dep 検査に対称、→ [ADR 0035](./0035-uv-for-python-package-management.md)）
 
-このプロジェクトの設計原則 ([CLAUDE.md](../../.claude/CLAUDE.md)) は「YAGNI：使うか分からない抽象化を先取りで作らない」を掲げている。これに従えば「必要になってから導入」が自然な選択肢に見える。
+このプロジェクトの設計原則 ([AGENTS.md](../../AGENTS.md)) は「YAGNI：使うか分からない抽象化を先取りで作らない」を掲げている。これに従えば「必要になってから導入」が自然な選択肢に見える。
 
 しかし上記ツールには、**他の YAGNI 対象（例：抽象化レイヤ・将来の機能要件）と異なる性質**がある：**途中導入時の修正コストが、放置期間に対して線形〜超線形に膨張する**。具体的には：
 
@@ -131,7 +131,7 @@ YAGNI 原則は「**遅延しても将来コストが増えない判断**」に�
 ## References
 
 - [06-dev-workflow.md: コード品質ツール](../requirements/2-foundation/06-dev-workflow.md#コード品質ツール)
-- [CLAUDE.md: 設計原則](../../.claude/CLAUDE.md)
+- [AGENTS.md: 設計原則](../../AGENTS.md)
 - [ADR 0033: バックエンドを Python に pivot](./0033-backend-language-pivot-to-python.md)（Python 側ツールを R0 へ拡張する契機）
 - [ADR 0018: TypeScript のコード品質ツールに Biome](./0018-biome-for-tooling.md)（Accepted, Amended by 0033 / 0036、Frontend 用途として継続採用）
 - [ADR 0019: Go のコード品質ツール（gofmt + golangci-lint）](./0019-go-code-quality.md)

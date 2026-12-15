@@ -67,13 +67,13 @@ ADR は [docs/adr/template.md](../../../docs/adr/template.md) を元に作成。
 - 関連するモジュール（`apps/api/app/{models,schemas,repositories,services,routers}/<feature>.py`、`apps/web/src/app/`、`apps/workers/<name>/internal/`）を確認（Backend は Router / Service / Repository / ORM の 3 層分離、→ [ADR 0044](../../../docs/adr/0044-backend-repository-pattern-adoption.md)）
 - 各レイヤのルール（[.claude/rules/](../../rules/)）に従って修正
 - 変更の影響範囲を特定し、ユーザーに提示してから実装
-- **後方互換は取らない**：旧シグネチャ / 旧エンドポイント / 旧ジョブタイプ / re-export shim の併存禁止。呼び出し元も同じコミット内で最新形に直接修正（→ CLAUDE.md「後方互換性について」）
+- **後方互換は取らない**：旧シグネチャ / 旧エンドポイント / 旧ジョブタイプ / re-export shim の併存禁止。呼び出し元も同じコミット内で最新形に直接修正（→ AGENTS.md「後方互換性について」）
 
 #### 実装中のコミット粒度
 
 - **適切な粒度で適宜コミット**する（このスキルの実行自体がユーザの明示指示として `git add` / `git commit` を許容する）。要件 .md の更新コミットと、実装修正のコミットは分けるのが望ましい
 - 実装側もレイヤ（モデル / スキーマ / repository / service / router / web / worker）ごとに分割する
-- コミットメッセージは CLAUDE.md「コミットメッセージ」の規約（`<type>(<scope>): <subject>`、本文必須）に従う。AI 生成文言（`Co-Authored-By` / `Generated with` 等）は入れない
+- コミットメッセージは AGENTS.md「コミットメッセージ」の規約（`<type>(<scope>): <subject>`、本文必須）に従う。AI 生成文言（`Co-Authored-By` / `Generated with` 等）は入れない
 - `git push` / PR 作成はユーザの明示指示があるまで行わない
 
 ### 7. ステータス更新

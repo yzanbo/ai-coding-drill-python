@@ -21,7 +21,7 @@ Worker のビジネスロジック（採点・問題生成・LLM 呼び出し）
 > **次フェーズ**：[worker-layers.md](./worker-layers.md)（**両 Worker のディレクトリ構成決定** = R0-9）→ LLM プロバイダ抽象化レイヤ + 初期モデル選定（[ADR 0007](../../../adr/0007-llm-provider-abstraction.md) / [ADR 0040](../../../adr/0040-worker-grouping-and-llm-in-worker.md)）。R1 全体の進行順は [../01-roadmap.md](../01-roadmap.md) の「Now：R1 MVP」セクションを参照。
 >
 > **本ファイル共通の最新版調査ポリシー**：
-> [.claude/CLAUDE.md: バージョン方針](../../../../.claude/CLAUDE.md#バージョン方針) に従い、各ステップで **(1) 対象ツールの最新安定版を毎回 Web で調査** し、**(2) 採用前に依存関係（peer dep / 必須最小版数 / breaking changes）をリリースノートで確認** してから書き換える。SSoT（`mise.toml` / `apps/workers/<worker>/go.mod` + `go.sum`（両 Worker）/ `apps/workers/grading/sandbox/Dockerfile` / `docker-compose.yml`）に書かれた既存版数には追従しない（陳腐化のため）。RC / beta / nightly は採用しない。本フェーズの対象は **Go / golangci-lint / govulncheck / testcontainers-go / Docker client SDK / Node.js（サンドボックスベースイメージ） / tsx / Vitest** など。両 Worker の `go.mod` の Go 版数は `mise.toml` と揃え、サンドボックス Dockerfile の Node.js 版数は `apps/web/` 側の Node.js 版数と揃える運用とする。
+> [AGENTS.md: バージョン方針](../../../../AGENTS.md#バージョン方針) に従い、各ステップで **(1) 対象ツールの最新安定版を毎回 Web で調査** し、**(2) 採用前に依存関係（peer dep / 必須最小版数 / breaking changes）をリリースノートで確認** してから書き換える。SSoT（`mise.toml` / `apps/workers/<worker>/go.mod` + `go.sum`（両 Worker）/ `apps/workers/grading/sandbox/Dockerfile` / `docker-compose.yml`）に書かれた既存版数には追従しない（陳腐化のため）。RC / beta / nightly は採用しない。本フェーズの対象は **Go / golangci-lint / govulncheck / testcontainers-go / Docker client SDK / Node.js（サンドボックスベースイメージ） / tsx / Vitest** など。両 Worker の `go.mod` の Go 版数は `mise.toml` と揃え、サンドボックス Dockerfile の Node.js 版数は `apps/web/` 側の Node.js 版数と揃える運用とする。
 >
 > **本フェーズ共通の設計原則**：「環境構築 + 品質ゲート 5 ステップ」パターンと hook 役割分担（pre-commit / pre-push / CI）は [README.md](./README.md) を参照。r0-setup 配下の全フェーズに適用される。
 >
@@ -31,7 +31,7 @@ Worker のビジネスロジック（採点・問題生成・LLM 呼び出し）
 
 ## 1. Go 最新安定版を調査して pin → mise install
 
-**目的**：Go の最新安定版（stable、RC・beta は不採用）を調査し、`mise.toml` と `README.md` の 2 箇所のみを書き換えて pin 化、そのうえで実体化する。本プロジェクトのバージョン方針（[.claude/CLAUDE.md: バージョン方針](../../../../.claude/CLAUDE.md#バージョン方針)）に従い、**mise.toml に書かれた既存版数に追従するのではなく、毎回その時点の最新安定版を調査してから書き換える**。
+**目的**：Go の最新安定版（stable、RC・beta は不採用）を調査し、`mise.toml` と `README.md` の 2 箇所のみを書き換えて pin 化、そのうえで実体化する。本プロジェクトのバージョン方針（[AGENTS.md: バージョン方針](../../../../AGENTS.md#バージョン方針)）に従い、**mise.toml に書かれた既存版数に追従するのではなく、毎回その時点の最新安定版を調査してから書き換える**。
 
 **作業内容**：
 1. **最新安定版を調査**：[go.dev/doc/devel/release](https://go.dev/doc/devel/release) で latest stable の minor 版（例 `1.26.x`）を確認
@@ -300,7 +300,7 @@ pre-push:
 - **プロジェクトの進捗トラッカー**（このプロジェクトでは [docs/requirements/5-roadmap/01-roadmap.md](../01-roadmap.md)。別プロジェクトでは GitHub Project / Notion / README 等、各プロジェクトの慣習に従う）で、本フェーズに該当する項目が**完了状態**として記録されている
 - 進捗トラッカー上の該当エントリから、**本ファイル**（または同等の手順詳細）への**リンク**が辿れる
 - 本ファイル冒頭のステータスマークが完了状態を示している（完了時に `# Worker（Go）環境構築（🔴 未着手）` を `# Worker（Go）環境構築（✅ 完了）` に書き換える）
-- **`.claude/CLAUDE.md` の事実整合**：apps/workers/generation の役割行に「Go module 未着手」「`mise run worker:generation:*` は『未着手』を echo するスタブ」等の旧記述が残っていたら、本フェーズで両 Worker をスキャフォールド済みである事実に書き換える（Claude が毎セッション読み込む meta-doc のため、ズレを残すと後続作業で誤誘導の元になる）
+- **`AGENTS.md` の事実整合**：apps/workers/generation の役割行に「Go module 未着手」「`mise run worker:generation:*` は『未着手』を echo するスタブ」等の旧記述が残っていたら、本フェーズで両 Worker をスキャフォールド済みである事実に書き換える（Claude が毎セッション読み込む meta-doc のため、ズレを残すと後続作業で誤誘導の元になる）
 
 > **このプロジェクトでの具体例**：[01-roadmap.md](../01-roadmap.md) の 本フェーズに該当する行が、完了時に状態列 `✅ 完了` + 詳細手順列が本ファイルへのリンク `[r0-setup/worker.md](./r0-setup/worker.md)` になっている状態。本フェーズ完了前の `🔴 未着手` 表記は完了時に `✅ 完了` へ書き換える運用とする。
 
@@ -309,7 +309,7 @@ pre-push:
 - 進捗トラッカー上で本フェーズが完了になっている
 - 本ファイルへのリンクが進捗トラッカーから辿れる
 - 本ファイル冒頭のステータスマークが完了状態（`✅`）になっている
-- `.claude/CLAUDE.md` の generation 関連記述が本フェーズの実態（両 Worker scaffold 完了）と整合している
+- `AGENTS.md` の generation 関連記述が本フェーズの実態（両 Worker scaffold 完了）と整合している
 
 ---
 

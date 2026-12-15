@@ -34,8 +34,8 @@ R0-7（HTTP API 境界、Backend ⇄ Frontend）と本フェーズ（Job キュ�
    - [apps/api/app/schemas/jobs/health_check.py](../../../../apps/api/app/schemas/jobs/health_check.py)（疎通サンプル）
    - 両 Worker の `internal/jobtypes/.gitignore` / `internal/jobtypes/README.md`（R0-9 配置済を流用）
    - [docs/requirements/5-roadmap/01-roadmap.md](../01-roadmap.md)（R0-11 行と R1 umbrella の状態列）
-3. **新規ブランチを切る**：[CLAUDE.md: ブランチ運用](../../../../.claude/CLAUDE.md#ブランチ運用) に従い、`feature/shared/worker-types-gen` で作業する（`shared` scope = `apps/api/job-schemas/` artifact 拡張 + 両 Worker への影響）
-4. **コミット・PR 作成は明示指示まで保留**（[CLAUDE.md: Git 操作の禁止](../../../../.claude/CLAUDE.md#git-操作の禁止)）
+3. **新規ブランチを切る**：[AGENTS.md: ブランチ運用](../../../../AGENTS.md#ブランチ運用) に従い、`feature/shared/worker-types-gen` で作業する（`shared` scope = `apps/api/job-schemas/` artifact 拡張 + 両 Worker への影響）
+4. **コミット・PR 作成は明示指示まで保留**（[AGENTS.md: Git 操作の禁止](../../../../AGENTS.md#git-操作の禁止)）
 5. **完了後に検証コマンドを必ず流す**：`mise run types-gen` / `mise run worker:types-gen` / `mise run worker:grading:lint` / `worker:grading:test` / `worker:generation:lint` / `worker:generation:test` の **6 つすべて** clean になることを確認
 
 ---

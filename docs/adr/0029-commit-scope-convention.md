@@ -23,7 +23,7 @@
 
 3. **scope 定義の SSoT をどこに置くか**
    - 機械強制は `commitlint.config.mjs` の `scope-enum`
-   - 人間向けの説明は `.claude/CLAUDE.md`（と過去には PR テンプレート等にも書かれがち）
+   - 人間向けの説明は `AGENTS.md`（と過去には PR テンプレート等にも書かれがち）
    - 複数箇所に書くと不可避的にずれが生じる
 
 ## Decision（決定内容）
@@ -56,11 +56,11 @@
 ### `scope-empty` を許容する理由
 
 - **リポジトリ横断の変更で scope を強制すると違和感が出る**：例えば `chore: lefthook を導入` のような全体に関わる変更で、無理に scope を付けるとミスリードになる
-- **CLAUDE.md のリポジトリ規律変更等もこのケース**
+- **AGENTS.md のリポジトリ規律変更等もこのケース**
 
 ### SSoT を `commitlint.config.mjs` に置く理由
 
-- **commitlint が CI で検証する唯一の真実**：人間が読む `.claude/CLAUDE.md` は説明用の写しに過ぎない
+- **commitlint が CI で検証する唯一の真実**：人間が読む `AGENTS.md` は説明用の写しに過ぎない
 - **設定ファイルが複数ある場合、機械強制される側を正とする**が原則
 
 ## Alternatives Considered（検討した代替案）
@@ -83,7 +83,7 @@
 
 ### 失うもの・受容するリスク
 
-- **新規 workspace 追加時に `scope-enum` 更新が必要**：例えば将来 `apps/admin` を追加する場合、`admin` scope の追加と CLAUDE.md の表更新が同時に必要。これは「忘れたら commit が弾かれる」ので機械的に検知される
+- **新規 workspace 追加時に `scope-enum` 更新が必要**：例えば将来 `apps/admin` を追加する場合、`admin` scope の追加と AGENTS.md の表更新が同時に必要。これは「忘れたら commit が弾かれる」ので機械的に検知される
 - **Dependabot が将来 scope 命名規則を変えた場合の追従**：例えば `include: scope` の挙動が変更されたり、新しい scope（例：`deps-peer`）が追加された場合、`scope-enum` を更新するまで自動 PR が落ちる
 - **Renovate に移行した場合の差異**：Renovate は scope 自動付与の仕組みが Dependabot とは異なるため、再設計が必要（[ADR 0028](./0028-dependabot-auto-update-policy.md) の見直しトリガーと連動）
 
@@ -97,7 +97,7 @@
 ## References
 
 - [commitlint.config.mjs](../../commitlint.config.mjs)：本 ADR の機械強制実装（SSoT）
-- [.claude/CLAUDE.md](../../.claude/CLAUDE.md)：人間向け scope 表（副 SSoT）
+- [AGENTS.md](../../AGENTS.md)：人間向け scope 表（副 SSoT）
 - [.github/dependabot.yml](../../.github/dependabot.yml)：自動 PR が `include: scope` で `deps` / `deps-dev` を生成する設定
 - [ADR 0021](./0021-r0-tooling-discipline.md)：commitlint を R0 から導入
 - [ADR 0028](./0028-dependabot-auto-update-policy.md)：Dependabot ポリシー（本 ADR の `deps` / `deps-dev` 追加の動機）

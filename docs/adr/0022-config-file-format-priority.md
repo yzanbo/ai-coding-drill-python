@@ -130,7 +130,7 @@
 
 ## References
 
-- [.claude/CLAUDE.md](../../.claude/CLAUDE.md)：本方針の運用ガイド（簡潔版）
+- [AGENTS.md](../../AGENTS.md)：本方針の運用ガイド（簡潔版）
 - [docs/requirements/2-foundation/06-dev-workflow.md](../requirements/2-foundation/06-dev-workflow.md)：開発フロー・品質保証技術の俯瞰
 - [ADR 0018: Biome を採用](./0018-biome-for-tooling.md)：JSONC を採用した先例
 - [ADR 0021: 補完ツールを R0 から導入](./0021-r0-tooling-discipline.md)：個別ツール導入の方針
