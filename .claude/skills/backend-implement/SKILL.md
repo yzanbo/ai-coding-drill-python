@@ -52,7 +52,7 @@ argument-hint: "[<name>] (例: problem-generation, grading)"
 反映先：
 
 - 要件側を変える場合：機能要件 .md の該当節（ビジネスルール / 画面 / API / バリデーション 等）、必要なら横断要件（`3-cross-cutting/`）にも追記。観測可能な振る舞いは**受け入れ条件**にも追加
-- 実装側を変える場合：手順 5 の実装で対応。**後方互換は取らない**（deprecated エイリアス / shim / 旧 API の併存禁止、最新状態に合わせて直接修正、→ CLAUDE.md「後方互換性について」）
+- 実装側を変える場合：手順 5 の実装で対応。**後方互換は取らない**（deprecated エイリアス / shim / 旧 API の併存禁止、最新状態に合わせて直接修正、→ AGENTS.md「後方互換性について」）
 - 実装詳細（依存ライブラリ / 環境変数 / DB 拡張 等）は要件 .md に書かない（SSoT は pyproject / .env / SQLAlchemy モデル側、→ `_template.md` 冒頭の長期運用原則）
 
 設計判断レベルの決定は ADR 起票も検討する。判断結果を反映してから手順 5 の実装に進む。
@@ -68,13 +68,13 @@ argument-hint: "[<name>] (例: problem-generation, grading)"
 - ジョブ投入はトランザクショナルに（`async with session.begin():` 内で `INSERT submissions` + `INSERT jobs` + `NOTIFY new_job`）
 - エラーは `app/core/exceptions.py` の handler 経由で HTTPException に変換、メッセージは日本語
 - `Any` 禁止、SQLAlchemy `Mapped[T]` / Pydantic / `TypedDict` で型付け
-- **後方互換は取らない**：旧シグネチャの併存・deprecated 変数・re-export shim 等は作らない。呼び出し元も同じコミット内で最新形に直接修正する（→ CLAUDE.md「後方互換性について」）
+- **後方互換は取らない**：旧シグネチャの併存・deprecated 変数・re-export shim 等は作らない。呼び出し元も同じコミット内で最新形に直接修正する（→ AGENTS.md「後方互換性について」）
 
 #### 実装中のコミット粒度
 
 - **適切な粒度で適宜コミット**する（このスキルの実行自体がユーザの明示指示として `git add` / `git commit` を許容する）。雛形・ロジック・ルーター結線・テストなど論理的にまとまる単位で区切る
 - 1 コミット ≒ 1 レビュー単位を意識：モデル追加 / スキーマ追加 / repository / service / router / マイグレーション / OpenAPI 再生成 などを混ぜない
-- コミットメッセージは CLAUDE.md「コミットメッセージ」の規約（`<type>(<scope>): <subject>`、本文必須）に従う。AI 生成文言（`Co-Authored-By` / `Generated with` 等）は入れない
+- コミットメッセージは AGENTS.md「コミットメッセージ」の規約（`<type>(<scope>): <subject>`、本文必須）に従う。AI 生成文言（`Co-Authored-By` / `Generated with` 等）は入れない
 - `git push` / PR 作成はユーザの明示指示があるまで行わない
 
 ### 6. スキーマ変更時の手順
@@ -111,7 +111,7 @@ argument-hint: "[<name>] (例: problem-generation, grading)"
 判断軸（工数は度外視）：
 
 - 実装の振る舞いが業務・UX として正しい → 要件 .md を更新（受け入れ条件・API 節・データモデル節など）
-- 要件 .md の記述が業務・UX として正しい / 実装が要件から外れている → 実装を直す（**後方互換 NG、最新状態に合わせて修正**、→ CLAUDE.md「後方互換性について」）
+- 要件 .md の記述が業務・UX として正しい / 実装が要件から外れている → 実装を直す（**後方互換 NG、最新状態に合わせて修正**、→ AGENTS.md「後方互換性について」）
 - 実装中に「これも担保すべき」と気付いた振る舞いは、要件側に受け入れ条件として追加する候補
 
 確認対象の差分例：

@@ -566,6 +566,6 @@ commit-msg:
             └──────────────────- type    : feat / fix / docs / refactor / test / chore / ci / build / perf / style / revert （必須）
 
         詳細は以下を参照:
-          - .claude/CLAUDE.md「コミットメッセージ」セクション
+          - AGENTS.md「コミットメッセージ」セクション
           - commitlint.config.mjs（許可リストの SSoT）
         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

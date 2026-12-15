@@ -34,16 +34,16 @@
 2. **関連ファイルが本ファイルとズレていたら、関連ファイル側を直す**：以下のファイル群が `§決定値` と違う状態にあれば、本ファイルを真として書き換える：
    - `apps/workers/grading/` および `apps/workers/generation/` 配下のフォルダ・README（`§A` のツリーに対応、**両 Worker で対称**）
    - `.claude/rules/worker.md`（Worker 全般の実装契約、両 Worker のツリー + import 方向を含む）
-   - `.claude/CLAUDE.md`（「ルールファイルの管理」リストに `worker.md` が列挙されていること、generation の Go module 完了の事実反映）
+   - `AGENTS.md`（「ルールファイルの管理」リストに `worker.md` が列挙されていること、generation の Go module 完了の事実反映）
    - `docs/requirements/5-roadmap/01-roadmap.md`（本フェーズに該当する行の状態列とリンク列）
-3. **新規ブランチを切る**：[CLAUDE.md: ブランチ運用](../../../../.claude/CLAUDE.md#ブランチ運用) に従い、`feature/worker/layers`（または同等の `feature/worker/<名前>`）で作業する。`main` で直接作業しない。
-4. **コミット・PR 作成は明示指示があるまで行わない**：[CLAUDE.md: Git 操作の禁止](../../../../.claude/CLAUDE.md#git-操作の禁止) に従い、`git add` / `git commit` / `git push` / PR 作成はユーザーから明示指示が出るまで保留する。ファイル作成・編集は自動で進めてよい。
+3. **新規ブランチを切る**：[AGENTS.md: ブランチ運用](../../../../AGENTS.md#ブランチ運用) に従い、`feature/worker/layers`（または同等の `feature/worker/<名前>`）で作業する。`main` で直接作業しない。
+4. **コミット・PR 作成は明示指示があるまで行わない**：[AGENTS.md: Git 操作の禁止](../../../../AGENTS.md#git-操作の禁止) に従い、`git add` / `git commit` / `git push` / PR 作成はユーザーから明示指示が出るまで保留する。ファイル作成・編集は自動で進めてよい。
 5. **初期状態のばらつきに対する方針**（両 Worker 各々に同じく適用）：
    - 想定 package が存在しない → 作る（空ディレクトリ + `.gitkeep` ではなく `README.md` を入れる）
    - 想定 package が存在し中身が空 → README を入れる
    - 想定 package が存在し中身がある（既存の `internal/jobtypes/` 等、[worker.md](./worker.md) フェーズで埋まったもの）→ 中身を確認して `§決定値` と矛盾する部分のみ書き換える。worker.md 由来の実装ファイル（`go.mod` / `go.sum` / `.golangci.yml` / `.gitignore` / `cmd/<worker>/main.go` / `internal/jobtypes/.gitignore` / `apps/workers/grading/sandbox/Dockerfile` / `apps/workers/grading/sandbox/.dockerignore`）は本フェーズでは触らない（[worker.md](./worker.md) の SSoT を尊重する）
    - `.claude/rules/worker.md` に「§ディレクトリ構成（両 Worker）」「§レイヤ間の import 方向」セクションが無い、または `§A` / `§C` / `§D` と矛盾する → 機械可読版に展開して追加 or 書き換える（手順 4 が SSoT）
-   - `.claude/CLAUDE.md` の「ルールファイルの管理」リストに `worker.md` が無ければ追加する。generation Worker が「Go module 未着手」と書かれていたら更新する
+   - `AGENTS.md` の「ルールファイルの管理」リストに `worker.md` が無ければ追加する。generation Worker が「Go module 未着手」と書かれていたら更新する
 6. **完了後に検証コマンドを必ず流す**：`mise run worker:grading:lint` / `worker:grading:test` / `worker:generation:lint` / `worker:generation:test` を順に実行し、**4 つすべて** clean になることを確認する。失敗があれば修正して再実行（ユーザーに投げ返さない）
 7. **「書き換える」「削除する」「追加する」「リネームする」の解釈**：本ドキュメント中のこれらの動詞は、すべて**最終状態を §決定値 に合わせる作業**を指す。**初期状態がどうであれ、最終的に §決定値 と一致していればよい**（idempotent）
 
@@ -118,7 +118,7 @@ apps/workers/<worker>/
 | `internal/observability/`（lump） | **`slog` + `OTel` + (R4) Prometheus を 1 package** | `internal/log/` + `internal/otel/` 分割 | slog の trace_id 連動 handler は OTel API を import するため、`log/` を独立にすると `log → otel` 依存が発生し境界が曖昧。lump で `observability.Init(ctx, cfg)` 1 関数に集約する方が main.go も簡潔 |
 | `internal/grading/` orchestrator | **採用**（採点フロー本体は package 化） | `cmd/grading/main.go` 内にインライン | orchestrator が 100〜200 行規模になるため、main.go は組み立て + signal handling だけに保つ。`grading.Process(ctx, deps, job)` を fake deps で table-driven test 可能 |
 | LLM 呼び出しの置き場 | **`internal/llm/`**（Worker 内）| `apps/api/app/llm/` 等の Backend 側 | ユーザー応答性と LLM レイテンシを分離するため。Backend は enqueue + 結果取得のみ（→ [ADR 0040](../../../adr/0040-worker-grouping-and-llm-in-worker.md)） |
-| プロンプトの置き場 | **`prompts/judge/`**（Worker 同居）| `packages/prompts/`（旧構想）| プロンプトは利用 Worker と同居（→ [ADR 0040](../../../adr/0040-worker-grouping-and-llm-in-worker.md)）。`packages/prompts/` は廃止（[.claude/CLAUDE.md](../../../../.claude/CLAUDE.md) 参照） |
+| プロンプトの置き場 | **`prompts/judge/`**（Worker 同居）| `packages/prompts/`（旧構想）| プロンプトは利用 Worker と同居（→ [ADR 0040](../../../adr/0040-worker-grouping-and-llm-in-worker.md)）。`packages/prompts/` は廃止（[AGENTS.md](../../../../AGENTS.md) 参照） |
 | サンドボックス Dockerfile の位置 | **`sandbox/Dockerfile`**（Go コード外）| `internal/sandbox/Dockerfile` | Dockerfile は Go の build 対象外。Go コードと混在させると `go test ./...` のスコープが曖昧になるため、別ディレクトリに分離 |
 
 ### C. 各 package の import 方向（layer-based）
@@ -382,7 +382,7 @@ I. **`## ツーリング` セクション**が `mise run worker:<worker>:*` タ�
 
 > **書き換え方の指針**：上記の「**最終的にこうなっていればよい**」を満たすために、既存 `worker.md`（rules）から関連箇所を探して整合させる。一致しているものは触らない、無いものは足す、矛盾しているものは書き換える（§自律実行ポリシー §7）。
 
-### 4-2. `.claude/CLAUDE.md` の最終状態
+### 4-2. `AGENTS.md` の最終状態
 
 - 「ルールファイルの管理」リストに `.claude/rules/worker.md` が列挙されている：「Worker（採点 / 問題生成、Go）に関すること → `.claude/rules/worker.md`」の 1 行が存在する
 - generation Worker が「Go module 未着手」と書かれていたら更新する（本フェーズで Go module が配置されたため）
@@ -393,7 +393,7 @@ I. **`## ツーリング` セクション**が `mise run worker:<worker>:*` タ�
 - `.claude/rules/worker.md` の「§ディレクトリ構成（両 Worker 共有 9 package パターン）」セクションに `§A` テンプレートツリー + Worker 固有差分表 + `§B` 設計方針 + `§C` import 方向表 + OK/NG 例（4 例以上）が揃っている
 - import 方向表に全 9 package が行として並ぶ
 - `## ジョブキュー取得` / `## LLM 呼び出し` / `## サンドボックス操作` / `## observability` / `## コーディング規約` / `## 新規機能の追加パターン` / `## ツーリング` の各セクションが揃っている
-- `.claude/CLAUDE.md` の「ルールファイルの管理」リストに `worker.md` が列挙されており、generation の「未着手」記述が更新されている
+- `AGENTS.md` の「ルールファイルの管理」リストに `worker.md` が列挙されており、generation の「未着手」記述が更新されている
 
 ---
 

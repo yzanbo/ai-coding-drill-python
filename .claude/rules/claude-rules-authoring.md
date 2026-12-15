@@ -1,16 +1,16 @@
 ---
 paths:
-  - ".claude/CLAUDE.md"
+  - "AGENTS.md"
   - ".claude/rules/**/*"
 ---
 
 # `.claude/` 内ルールの書き方
 
-`.claude/CLAUDE.md` と `.claude/rules/*.md` を**書く・更新する**時に従う。
+`AGENTS.md` と `.claude/rules/*.md` を**書く・更新する**時に従う。
 
 `.claude/` 配下は Claude Code が**自動でコンテキストに読み込む**：
 
-- `CLAUDE.md`：毎セッション読み込まれる
+- `AGENTS.md`：毎セッション読み込まれる
 - `rules/*.md`：frontmatter `paths:` にマッチするファイルを編集する時に読み込まれる
 
 つまり**ここに書いたルールは Claude が必ず目にする**。逆にリンク先のファイルは読みに行かない可能性が高い。この前提でルールを書く。
@@ -43,7 +43,7 @@ paths:
 
 別ファイル（`commitlint.config.mjs` / 要件定義書 等）にも同じルールが書かれているケースの扱い。**別ファイル側が本物（本拠地）、`.claude/` 側はコピー**という関係になる。
 
-例：commit scope の一覧は `commitlint.config.mjs` が本拠地（CI が読む本物）、`.claude/CLAUDE.md` がコピー。
+例：commit scope の一覧は `commitlint.config.mjs` が本拠地（CI が読む本物）、`AGENTS.md` がコピー。
 
 このような状況は §1 で「直接記載」を要求した結果として発生する（リンクで逃せないので、本拠地と同じ内容が `.claude/` 側にも書かれることになる）。
 
@@ -61,7 +61,7 @@ paths:
 
 | ファイル | 役割 |
 |---|---|
-| `.claude/CLAUDE.md` | プロジェクト全体に効かせたい横断規約（コミット形式 / ブランチ命名 / Git 操作禁止 / 設定ファイル形式の優先順位 / コード品質ツール一覧 等） |
+| `AGENTS.md` | プロジェクト全体に効かせたい横断規約（コミット形式 / ブランチ命名 / Git 操作禁止 / 設定ファイル形式の優先順位 / コード品質ツール一覧 等） |
 | `.claude/rules/claude-rules-authoring.md`（本ファイル） | `.claude/` 内ルールの書き方そのもの |
 | `.claude/rules/docs-rules.md` | `docs/adr/` と `docs/requirements/` の記述ルール（SSoT 原則 / ADR Decision の型分類 / 5 バケット構造 / Mermaid 規約 等） |
 | `.claude/rules/{backend,frontend,worker,alembic-sqlalchemy,prompts}.md` | レイヤ別実装ルール |

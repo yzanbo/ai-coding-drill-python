@@ -16,7 +16,7 @@ TypeScript で PostgreSQL を扱う ORM / クエリビルダを 1 つに決め�
 - 解答送信時は「`submissions` INSERT + `jobs` INSERT + `NOTIFY new_job`」を**同一トランザクション**で行う必要がある（Outbox パターン不要を成立させる根拠）
 - バックエンドは NestJS（→ [ADR 0014](./0014-nestjs-for-backend.md)）。Service が DB アクセスを直接行う方針で、Repository レイヤは設けない
 - TypeScript の型推論を最大限活かし、`any` を排除したい（[backend.md](../../.claude/rules/backend.md) のコーディング規約）
-- 当初は要件定義書で「Prisma または Drizzle」と未確定だったが、実装規約（[CLAUDE.md](../../.claude/CLAUDE.md)・[backend.md](../../.claude/rules/backend.md)）では Drizzle を前提に書かれており、ドキュメント間の不整合が発生していた
+- 当初は要件定義書で「Prisma または Drizzle」と未確定だったが、実装規約（[AGENTS.md](../../AGENTS.md)・[backend.md](../../.claude/rules/backend.md)）では Drizzle を前提に書かれており、ドキュメント間の不整合が発生していた
 
 ## Decision（決定内容）
 

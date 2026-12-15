@@ -134,7 +134,7 @@ apps/workers/<name>/internal/jobtypes/      ← quicktype 生成物（gitignore�
 - **HTTP API 境界（Web 向け）**：OpenAPI 3.1 全要素を Hey API で消費 → TS 型 + Zod + HTTP クライアントを一括取得。paths / 認証 / レスポンスステータス等の HTTP 文脈が必要な消費者には全部入りが適切
 - **Job キュー境界（Worker 向け）**：Pydantic が標準で吐ける個別 JSON Schema をそのまま quicktype に食わせ → Go struct + JSON タグだけ軽量に取得。OpenAPI から components/schemas を抽出する「絞り込み」工程が不要、`ogen` 等の重量級ツールも導入不要
 - **drift 検出は境界単位で局所化**：HTTP 境界変更 → `openapi.json` 差分、Job 境界変更 → `job-schemas/` 差分、と影響範囲が CI 上で明確に分離される
-- **「2 つあるのは複雑」ではなく「境界が 2 つあるから当然」**：HTTP と Job はそもそも違う契約なので、artifact が 1 本に収まることのほうが不自然。CLAUDE.md「規模に応じた選定」原則とも整合（境界に必要十分な artifact を選ぶ）
+- **「2 つあるのは複雑」ではなく「境界が 2 つあるから当然」**：HTTP と Job はそもそも違う契約なので、artifact が 1 本に収まることのほうが不自然。AGENTS.md「規模に応じた選定」原則とも整合（境界に必要十分な artifact を選ぶ）
 
 ### 4. ランタイムバリデーションの一貫性
 

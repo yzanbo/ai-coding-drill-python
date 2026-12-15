@@ -16,7 +16,7 @@
 > **次フェーズ**：Worker（Go）側合流フェーズ（quicktype で `apps/api/job-schemas/` から Go struct を生成、`worker:types-gen` の CI 組込みまで。本フェーズの artifact をそのまま入力源として再利用するため、本フェーズが先行完了している必要がある）
 >
 > **本ファイル共通の最新版調査ポリシー**：
-> [.claude/CLAUDE.md: バージョン方針](../../../../.claude/CLAUDE.md#バージョン方針) に従い、各ステップで **(1) 対象ツールの最新安定版を毎回 Web で調査** し、**(2) 採用前に依存関係（peer dep / 必須最小版数 / breaking changes）をリリースノートで確認** してから書き換える。SSoT（`apps/api/pyproject.toml` + `apps/api/uv.lock` / `apps/web/package.json` + `apps/web/pnpm-lock.yaml`）に書かれた既存版数には追従しない（陳腐化のため）。RC / beta / nightly は採用しない。本フェーズの対象は **`@hey-api/openapi-ts` + Zod プラグイン**（Frontend 側生成器）。Pydantic / FastAPI 本体の版数は Backend 環境構築フェーズで pin 済のため触らない。
+> [AGENTS.md: バージョン方針](../../../../AGENTS.md#バージョン方針) に従い、各ステップで **(1) 対象ツールの最新安定版を毎回 Web で調査** し、**(2) 採用前に依存関係（peer dep / 必須最小版数 / breaking changes）をリリースノートで確認** してから書き換える。SSoT（`apps/api/pyproject.toml` + `apps/api/uv.lock` / `apps/web/package.json` + `apps/web/pnpm-lock.yaml`）に書かれた既存版数には追従しない（陳腐化のため）。RC / beta / nightly は採用しない。本フェーズの対象は **`@hey-api/openapi-ts` + Zod プラグイン**（Frontend 側生成器）。Pydantic / FastAPI 本体の版数は Backend 環境構築フェーズで pin 済のため触らない。
 >
 > **本フェーズ共通の設計原則**：「環境構築 + 品質ゲート 5 ステップ」パターンと hook 役割分担（pre-commit / pre-push / CI）は [README.md](./README.md) を参照。本フェーズは Backend + Frontend を跨ぐが、新規ランタイムを入れない（既存 uv / pnpm にツール 1 つ追加する）ため `mise install` ステップは無く、生成スクリプト追加 → 品質ゲート組込みの順で進む。
 >
@@ -30,8 +30,8 @@
 
 1. **ユーザーに設計上の確認を求めない**：Pydantic SSoT + 境界別 2 伝送路（OpenAPI 3.1 / 個別 JSON Schema）/ Frontend 生成器に Hey API を採用 / `apps/web/src/__generated__/api/` 配下を生成物コミット対象 / drift 検出を lefthook + CI 二軸で守る — これらは [ADR 0006](../../../adr/0006-json-schema-as-single-source-of-truth.md) で決定済みのため再検討しない。
 2. **本フェーズでは Go 側は触らない**：quicktype 導入 / `apps/workers/grading/internal/jobtypes/` 生成 / `worker:*:types-gen` の CI 組込みは後続の Worker 側合流フェーズで実施する。本フェーズは Frontend までの 2 言語（Python + TS）で end-to-end 疎通させる範囲にとどめる。ただし **Pydantic → JSON Schema export スクリプト本体（`scripts/export_job_schemas.py`）と `mise run api:job-schemas-export` タスクは本フェーズで稼働させる**（Go 側合流フェーズが artifact 入力源として参照するため）。
-3. **新規ブランチを切ってから作業する**：[CLAUDE.md: ブランチ運用](../../../../.claude/CLAUDE.md#ブランチ運用) に従い、`feature/shared/type-sync-pipeline`（または同等の `feature/shared/<名前>`）で作業する。本フェーズは Backend + Frontend を跨ぎ共有 artifact（`apps/api/openapi.json` / `apps/api/job-schemas/`）を生む性質のため scope は `shared` を使う（→ [CLAUDE.md: コミットメッセージ](../../../../.claude/CLAUDE.md#コミットメッセージ) の scope 表）。
-4. **コミット・PR 作成は明示指示があるまで行わない**：[CLAUDE.md: Git 操作の禁止](../../../../.claude/CLAUDE.md#git-操作の禁止) に従い、`git add` / `git commit` / `git push` / PR 作成はユーザーから明示指示が出るまで保留する。ファイル作成・編集は自動で進めてよい。
+3. **新規ブランチを切ってから作業する**：[AGENTS.md: ブランチ運用](../../../../AGENTS.md#ブランチ運用) に従い、`feature/shared/type-sync-pipeline`（または同等の `feature/shared/<名前>`）で作業する。本フェーズは Backend + Frontend を跨ぎ共有 artifact（`apps/api/openapi.json` / `apps/api/job-schemas/`）を生む性質のため scope は `shared` を使う（→ [AGENTS.md: コミットメッセージ](../../../../AGENTS.md#コミットメッセージ) の scope 表）。
+4. **コミット・PR 作成は明示指示があるまで行わない**：[AGENTS.md: Git 操作の禁止](../../../../AGENTS.md#git-操作の禁止) に従い、`git add` / `git commit` / `git push` / PR 作成はユーザーから明示指示が出るまで保留する。ファイル作成・編集は自動で進めてよい。
 
 ---
 
@@ -48,7 +48,7 @@
 | ジョブ payload Pydantic の配置規約 | `apps/api/app/schemas/jobs/<job_type>.py` 配下に 1 ジョブ 1 モデル（クラス名末尾 `JobPayload`、export スクリプトはこの命名規約で自動収集する） | [.claude/rules/backend.md: ジョブキュー](../../../../.claude/rules/backend.md#ジョブキューpostgres-jobs-テーブル) |
 | Frontend 生成器 | `@hey-api/openapi-ts` + Zod プラグイン（pnpm の `apps/web` に devDep 追加） | [ADR 0006: 言語別の生成ツール](../../../adr/0006-json-schema-as-single-source-of-truth.md#言語別の生成ツール) |
 | Frontend 生成物のパス | `apps/web/src/__generated__/api/`（コミット対象、Biome / tsc / Knip の対象外設定） | 同上 |
-| Hey API 設定ファイル | `apps/web/openapi-ts.config.ts`（TS で書く、型補完が効くため。→ [CLAUDE.md: 設定ファイル形式の優先順位](../../../../.claude/CLAUDE.md#設定ファイル形式の優先順位)） | — |
+| Hey API 設定ファイル | `apps/web/openapi-ts.config.ts`（TS で書く、型補完が効くため。→ [AGENTS.md: 設定ファイル形式の優先順位](../../../../AGENTS.md#設定ファイル形式の優先順位)） | — |
 | drift 検出の責務分担 | lefthook で早期 feedback（Pydantic 変更時のみ起動）、CI で最終ゲート（`git diff --exit-code` で fail-closed） | [06-dev-workflow.md: drift 検出（lefthook + CI 二軸）](../../2-foundation/06-dev-workflow.md#drift-検出lefthook--ci-二軸) |
 
 ---
@@ -149,7 +149,7 @@ ls apps/api/job-schemas/                       # .gitkeep のみ
 
 **設計判断**：
 - **Hey API 採用根拠**は [ADR 0006: TS（Frontend）の生成ツール](../../../adr/0006-json-schema-as-single-source-of-truth.md#ts-frontend-の生成ツール) を参照（本フェーズでは決定済として扱い、再検討しない）
-- **設定ファイルは TS（`apps/web/openapi-ts.config.ts`）**：Hey API は `UserConfig` 型を export しており、typo を保存時に IDE / `tsc` が即時に弾けるため。[CLAUDE.md: 設定ファイル形式の優先順位](../../../../.claude/CLAUDE.md#設定ファイル形式の優先順位) の優先順位 1（型 export あり → TS）
+- **設定ファイルは TS（`apps/web/openapi-ts.config.ts`）**：Hey API は `UserConfig` 型を export しており、typo を保存時に IDE / `tsc` が即時に弾けるため。[AGENTS.md: 設定ファイル形式の優先順位](../../../../AGENTS.md#設定ファイル形式の優先順位) の優先順位 1（型 export あり → TS）
 - **生成先 `apps/web/src/__generated__/api/` は既存ディレクトリ**：Frontend レイヤ分割フェーズで配置済（README あり）。本フェーズの生成物はそこに上書き出力する
 - **Biome / tsc / Knip の対象外設定**：生成物は人間が手書きしないため、Biome の lint・Knip の未使用検出は除外する（`apps/web/biome.jsonc` `apps/web/knip.config.ts` を必要分だけ調整）。一方 `tsc --noEmit` は型整合性確認のため対象に含める（生成物が壊れていれば型エラーで検出されるべき）
 

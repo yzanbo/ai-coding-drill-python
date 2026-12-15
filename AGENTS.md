@@ -1,6 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-このファイルは、Claude Code (claude.ai/code) がこのリポジトリで作業する際のガイダンスを提供します。
+このファイルは、AI エージェント（Claude Code・Codex・Antigravity 等）がこのリポジトリで作業する際のガイダンスを提供します。
 
 ---
 
@@ -19,7 +19,7 @@
 
 ## 技術スタック（モノレポ）
 
-> **言語ランタイムバージョン**：Python / Node.js / Go の具体版数は [mise.toml](../mise.toml) が SSoT（→ [ADR 0039](../docs/adr/0039-mise-for-task-runner-and-tool-versions.md)）。版数を確認・更新する時は mise.toml を直接見る。
+> **言語ランタイムバージョン**：Python / Node.js / Go の具体版数は [mise.toml](mise.toml) が SSoT（→ [ADR 0039](docs/adr/0039-mise-for-task-runner-and-tool-versions.md)）。版数を確認・更新する時は mise.toml を直接見る。
 
 | ディレクトリ | 役割 | 言語 |
 |---|---|---|
@@ -32,33 +32,33 @@
 | `docs/adr/` | Architecture Decision Records | Markdown |
 
 > **注**：`packages/` ディレクトリは廃止（中身が全て apps/ 配下に移動済み）：
-> - **packages/shared-types/**（不採用）：共有データ型は **`apps/api/app/schemas/` の Pydantic を SSoT** とし、**境界別の 2 伝送路**（HTTP API 境界 = `apps/api/openapi.json` → Hey API、Job キュー境界 = `apps/api/job-schemas/` → quicktype `--src-lang schema`）で TS / Go に展開する（→ [ADR 0006](../docs/adr/0006-json-schema-as-single-source-of-truth.md)）
-> - **packages/config/**（廃止済み）：Frontend が単一 Next.js app（→ [ADR 0036](../docs/adr/0036-frontend-monorepo-pnpm-only.md)）のため multi-consumer 前提が成立せず、tsconfig / vitest.config.ts は `apps/web/` 直下に直接配置する
+> - **packages/shared-types/**（不採用）：共有データ型は **`apps/api/app/schemas/` の Pydantic を SSoT** とし、**境界別の 2 伝送路**（HTTP API 境界 = `apps/api/openapi.json` → Hey API、Job キュー境界 = `apps/api/job-schemas/` → quicktype `--src-lang schema`）で TS / Go に展開する（→ [ADR 0006](docs/adr/0006-json-schema-as-single-source-of-truth.md)）
+> - **packages/config/**（廃止済み）：Frontend が単一 Next.js app（→ [ADR 0036](docs/adr/0036-frontend-monorepo-pnpm-only.md)）のため multi-consumer 前提が成立せず、tsconfig / vitest.config.ts は `apps/web/` 直下に直接配置する
 > - **packages/prompts/**（apps/workers/<name>/ に移動済み、ADR 0040）：
->   - judge プロンプト → [apps/workers/grading/prompts/judge/](../apps/workers/grading/prompts/judge/)
->   - generation プロンプト → [apps/workers/generation/prompts/generation/](../apps/workers/generation/prompts/generation/)
+>   - judge プロンプト → [apps/workers/grading/prompts/judge/](apps/workers/grading/prompts/judge/)
+>   - generation プロンプト → [apps/workers/generation/prompts/generation/](apps/workers/generation/prompts/generation/)
 
-詳細は [SYSTEM_OVERVIEW.md](../SYSTEM_OVERVIEW.md) と [docs/requirements/2-foundation/02-architecture.md](../docs/requirements/2-foundation/02-architecture.md) を参照。
+詳細は [SYSTEM_OVERVIEW.md](SYSTEM_OVERVIEW.md) と [docs/requirements/2-foundation/02-architecture.md](docs/requirements/2-foundation/02-architecture.md) を参照。
 
 ### 主要な規約
 
-- **タスクランナー兼 tool 版数管理は `mise`**（root 起動、3 言語横断、Turborepo 不採用）（→ [ADR 0039](../docs/adr/0039-mise-for-task-runner-and-tool-versions.md)）
-- **Python 側**：パッケージ管理 / 仮想環境 / lockfile / workspace は **`uv`**（→ [ADR 0035](../docs/adr/0035-uv-for-python-package-management.md)）。lint+format は **`ruff`**、型は **`pyright`**、脆弱性は **`pip-audit`**、依存衛生は **`deptry`**（→ [ADR 0020](../docs/adr/0020-python-code-quality.md)）
-- **TS 側**：パッケージマネージャは **`pnpm workspaces`**（Turborepo 不採用、→ [ADR 0036](../docs/adr/0036-frontend-monorepo-pnpm-only.md)）。lint+format は **Biome**、型は `tsc --noEmit`（→ [ADR 0018](../docs/adr/0018-biome-for-tooling.md)、Frontend 用途として継続採用）
-- **Go 側**：`gofmt` + `golangci-lint`（→ [ADR 0019](../docs/adr/0019-go-code-quality.md)）。依存衛生は `go mod tidy`、脆弱性は `govulncheck`（Worker 着手時）
-- **バックエンド framework は FastAPI**（→ [ADR 0034](../docs/adr/0034-fastapi-for-backend.md)）
-- DB は **Postgres + SQLAlchemy 2.0（async）+ Alembic**（→ [ADR 0037](../docs/adr/0037-sqlalchemy-alembic-for-database.md)、[ADR 0004](../docs/adr/0004-postgres-as-job-queue.md)）
+- **タスクランナー兼 tool 版数管理は `mise`**（root 起動、3 言語横断、Turborepo 不採用）（→ [ADR 0039](docs/adr/0039-mise-for-task-runner-and-tool-versions.md)）
+- **Python 側**：パッケージ管理 / 仮想環境 / lockfile / workspace は **`uv`**（→ [ADR 0035](docs/adr/0035-uv-for-python-package-management.md)）。lint+format は **`ruff`**、型は **`pyright`**、脆弱性は **`pip-audit`**、依存衛生は **`deptry`**（→ [ADR 0020](docs/adr/0020-python-code-quality.md)）
+- **TS 側**：パッケージマネージャは **`pnpm workspaces`**（Turborepo 不採用、→ [ADR 0036](docs/adr/0036-frontend-monorepo-pnpm-only.md)）。lint+format は **Biome**、型は `tsc --noEmit`（→ [ADR 0018](docs/adr/0018-biome-for-tooling.md)、Frontend 用途として継続採用）
+- **Go 側**：`gofmt` + `golangci-lint`（→ [ADR 0019](docs/adr/0019-go-code-quality.md)）。依存衛生は `go mod tidy`、脆弱性は `govulncheck`（Worker 着手時）
+- **バックエンド framework は FastAPI**（→ [ADR 0034](docs/adr/0034-fastapi-for-backend.md)）
+- DB は **Postgres + SQLAlchemy 2.0（async）+ Alembic**（→ [ADR 0037](docs/adr/0037-sqlalchemy-alembic-for-database.md)、[ADR 0004](docs/adr/0004-postgres-as-job-queue.md)）
 - ジョブキューは **Postgres `SELECT FOR UPDATE SKIP LOCKED` + LISTEN/NOTIFY**（外部キューミドルウェア不使用）
-- Redis は **キャッシュ・セッション・レート制限のみ**、ジョブキュー用途では使わない（→ [ADR 0005](../docs/adr/0005-redis-not-for-job-queue.md)）
-- LLM プロバイダは **抽象化レイヤ経由**で呼び出し、設定で差し替え可能（→ [ADR 0007](../docs/adr/0007-llm-provider-abstraction.md)）
-- 共有データ型は **`apps/api/app/schemas/` の Pydantic を SSoT** とし、**境界別の 2 伝送路**で各言語に展開（→ [ADR 0006](../docs/adr/0006-json-schema-as-single-source-of-truth.md)）：
+- Redis は **キャッシュ・セッション・レート制限のみ**、ジョブキュー用途では使わない（→ [ADR 0005](docs/adr/0005-redis-not-for-job-queue.md)）
+- LLM プロバイダは **抽象化レイヤ経由**で呼び出し、設定で差し替え可能（→ [ADR 0007](docs/adr/0007-llm-provider-abstraction.md)）
+- 共有データ型は **`apps/api/app/schemas/` の Pydantic を SSoT** とし、**境界別の 2 伝送路**で各言語に展開（→ [ADR 0006](docs/adr/0006-json-schema-as-single-source-of-truth.md)）：
   - **HTTP API 境界（API ⇄ Web）**：FastAPI 自動 OpenAPI 3.1（`apps/api/openapi.json`）→ Hey API で TS 型 + Zod + HTTP クライアント生成
   - **Job キュー境界（API → DB → Worker）**：Pydantic `model.model_json_schema()` で個別 JSON Schema を `apps/api/job-schemas/` に出力 → quicktype `--src-lang schema` で Go struct 生成
-- **テスト**：pytest（Backend）/ Vitest + Playwright（Frontend）/ Go testing + testify（Worker）（→ [ADR 0038](../docs/adr/0038-test-frameworks.md)）
+- **テスト**：pytest（Backend）/ Vitest + Playwright（Frontend）/ Go testing + testify（Worker）（→ [ADR 0038](docs/adr/0038-test-frameworks.md)）
 
 ## よく使うコマンド
 
-リポジトリルートで `mise run <task>` 形式で実行する（→ [ADR 0039](../docs/adr/0039-mise-for-task-runner-and-tool-versions.md)）。タスク定義の SSoT は `mise.toml`。代表例（実装着手後に整備、現状は ADR レベルの命名規約）：
+リポジトリルートで `mise run <task>` 形式で実行する（→ [ADR 0039](docs/adr/0039-mise-for-task-runner-and-tool-versions.md)）。タスク定義の SSoT は `mise.toml`。代表例（実装着手後に整備、現状は ADR レベルの命名規約）：
 
 ```bash
 mise install              # mise.toml の tools（Python / Node / Go / uv / pnpm）を一括インストール
@@ -113,7 +113,7 @@ mise run dev:restart      # :3000 / :8000 を listen 中のプロセスを kill 
 mise run git:clean        # マージ済みでリモートが消えたローカルブランチを掃除
 ```
 
-> 全タスクの SSoT は [mise.toml](../mise.toml)。一覧は `mise tasks` で確認できる。
+> 全タスクの SSoT は [mise.toml](mise.toml)。一覧は `mise tasks` で確認できる。
 
 各レイヤ固有のコマンド・規約は `.claude/rules/` 配下の各ファイルを参照。
 
@@ -199,7 +199,7 @@ GitHub OAuth のみ。ローカルでは GitHub OAuth App を別途作成し、`
 
 ### コミットメッセージ
 
-> SSoT は [06-dev-workflow.md: コミットメッセージ規約](../docs/requirements/2-foundation/06-dev-workflow.md#コミットメッセージ規約)、機械強制は [commitlint.config.mjs](../commitlint.config.mjs)、採用根拠は [ADR 0029](../docs/adr/0029-commit-scope-convention.md)。本セクションは Claude が直接読む用の縮約版（SSoT 更新時はここも合わせて更新する）。
+> SSoT は [06-dev-workflow.md: コミットメッセージ規約](docs/requirements/2-foundation/06-dev-workflow.md#コミットメッセージ規約)、機械強制は [commitlint.config.mjs](commitlint.config.mjs)、採用根拠は [ADR 0029](docs/adr/0029-commit-scope-convention.md)。本セクションは Claude が直接読む用の縮約版（SSoT 更新時はここも合わせて更新する）。
 
 - 日本語で記載、commitlint で機械強制
 - 形式は `<type>(<scope>): <subject>` / scope 任意 / ヘッダー 100 文字以内 / **本文の 1 行長制限なし**（`body-max-line-length` 無効化済み）
@@ -221,7 +221,7 @@ GitHub OAuth のみ。ローカルでは GitHub OAuth App を別途作成し、`
 | `config` | root 直接配置の tooling 設定群（`mise.toml` / `lefthook.yml` / `commitlint.config.mjs` 等。`packages/config/` は廃止済み） |
 | `infra` | infra/ |
 | `docs` | docs/ |
-| `db` | DB スキーマ・マイグレーション（SQLAlchemy 2.0 モデル + Alembic、→ [ADR 0037](../docs/adr/0037-sqlalchemy-alembic-for-database.md)） |
+| `db` | DB スキーマ・マイグレーション（SQLAlchemy 2.0 モデル + Alembic、→ [ADR 0037](docs/adr/0037-sqlalchemy-alembic-for-database.md)） |
 | `deps` | 依存パッケージ更新（production / github-actions、Dependabot 自動付与含む） |
 | `deps-dev` | 依存パッケージ更新（devDependencies、Dependabot 自動付与） |
 
@@ -248,7 +248,7 @@ GitHub OAuth のみ。ローカルでは GitHub OAuth App を別途作成し、`
 | `/verify-requirements` | 要件と実装の整合性を検証 |
 | `/backend-implement` | 要件 .md を読んで FastAPI 実装 |
 | `/backend-test` | バックエンドのユニットテスト生成・実行 |
-| `/backend-new-module` | FastAPI モジュール（router / schema / service / repository）をスキャフォールド（Repository パターン採用、→ [ADR 0044](../docs/adr/0044-backend-repository-pattern-adoption.md) / `.claude/rules/backend.md`） |
+| `/backend-new-module` | FastAPI モジュール（router / schema / service / repository）をスキャフォールド（Repository パターン採用、→ [ADR 0044](docs/adr/0044-backend-repository-pattern-adoption.md) / `.claude/rules/backend.md`） |
 | `/frontend-implement` | 要件 .md を読んで Next.js 実装 |
 | `/frontend-test` | フロントエンドのテスト生成・実行 |
 | `/worker-implement` | Go Worker（採点 / 問題生成、ADR 0040）の実装 |
@@ -272,7 +272,7 @@ GitHub OAuth のみ。ローカルでは GitHub OAuth App を別途作成し、`
 - SQLAlchemy / Alembic スキーマ・マイグレーションに関すること → `.claude/rules/alembic-sqlalchemy.md`
 - LLM プロンプトに関すること → `.claude/rules/prompts.md`
 - 要件定義書（base）の編集ルール → `.claude/rules/docs-rules.md`
-- `.claude/` 内ルール（CLAUDE.md / rules/*）の書き方そのもの → `.claude/rules/claude-rules-authoring.md`
+- `AGENTS.md`・`.claude/rules/*` の書き方そのもの → `.claude/rules/claude-rules-authoring.md`
 - プロジェクト全体に関することはこのファイルに追記
 
 ## コーディング規約（全体共通）
@@ -292,11 +292,11 @@ GitHub OAuth のみ。ローカルでは GitHub OAuth App を別途作成し、`
 
 ### 設計原則
 
-- **可逆な判断は遅延させる**：LLM モデル選定・Python 型チェッカー選定など、市場が変化する領域は実装着手時に決定（→ [ADR 0007](../docs/adr/0007-llm-provider-abstraction.md)、[ADR 0020](../docs/adr/0020-python-code-quality.md)）
+- **可逆な判断は遅延させる**：LLM モデル選定・Python 型チェッカー選定など、市場が変化する領域は実装着手時に決定（→ [ADR 0007](docs/adr/0007-llm-provider-abstraction.md)、[ADR 0020](docs/adr/0020-python-code-quality.md)）
 - **YAGNI**：使うか分からない抽象化を先取りで作らない
 - **拡張容易性は構造的に確保**：認証プロバイダ・LLM プロバイダ・サンドボックスランタイムは差し替え可能に
 - **規模に応じた選定**：このプロジェクト規模（小〜中）に最適なツールを選ぶ。Bazel・Kafka・Nx 等の "本格派" は不採用
-- **設計判断を ADR で記録**：「なぜそう決めたか」「他案は何だったか」を残す。判断が変わった時は ADR 本文を**直接書き換えて**最新状態に保つ（履歴は git log で辿れる）（→ [docs/adr/](../docs/adr/)）
+- **設計判断を ADR で記録**：「なぜそう決めたか」「他案は何だったか」を残す。判断が変わった時は ADR 本文を**直接書き換えて**最新状態に保つ（履歴は git log で辿れる）（→ [docs/adr/](docs/adr/)）
 
 ### 言語・ツール非依存の規約
 
@@ -353,7 +353,7 @@ from fastapi import APIRouter, Depends
 
 ### 設定ファイル形式の優先順位
 
-> SSoT は [06-dev-workflow.md: 設定ファイル形式の優先順位](../docs/requirements/2-foundation/06-dev-workflow.md#設定ファイル形式の優先順位)、採用根拠は [ADR 0022](../docs/adr/0022-config-file-format-priority.md)。本セクションは Claude が直接読む用の縮約版（SSoT 更新時はここも合わせて更新する）。
+> SSoT は [06-dev-workflow.md: 設定ファイル形式の優先順位](docs/requirements/2-foundation/06-dev-workflow.md#設定ファイル形式の優先順位)、採用根拠は [ADR 0022](docs/adr/0022-config-file-format-priority.md)。本セクションは Claude が直接読む用の縮約版（SSoT 更新時はここも合わせて更新する）。
 
 ツールの設定ファイル形式は以下の優先順位で選ぶ：
 

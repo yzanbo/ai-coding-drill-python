@@ -133,9 +133,9 @@ R0 ロードマップ（apps/web 内 Frontend ツーリング整備）の意図�
 ### 失うもの・受容するリスク
 
 - **Dependabot の自動 PR が syncpack の規約に抵触する可能性**：例えば「同一バージョン揃え」の対象パッケージが片方の workspace にだけ更新 PR で来るとずれる。Dependabot 側のグループ化（[ADR 0028](./0028-dependabot-auto-update-policy.md) の `groups`）で多くは吸収されるが、抜けがあると CI で落ちる。`groups` と `versionGroups` の整合保守が発生
-- **規約を増やす際の認知負荷**：新ルール追加時は `.syncpackrc.ts` の更新と関連ドキュメント（CLAUDE.md / 06-dev-workflow.md）の同期が必要
+- **規約を増やす際の認知負荷**：新ルール追加時は `.syncpackrc.ts` の更新と関連ドキュメント（AGENTS.md / 06-dev-workflow.md）の同期が必要
 - **CI 実行時間がわずかに増加**：`syncpack lint` ジョブで数秒（無視できる範囲）
-- **設定の SSoT が `.syncpackrc.ts` 1 ファイルに集中**：規約変更時はこのファイル + 関連ドキュメント（CLAUDE.md / 06-dev-workflow.md）の同期が必要
+- **設定の SSoT が `.syncpackrc.ts` 1 ファイルに集中**：規約変更時はこのファイル + 関連ドキュメント（AGENTS.md / 06-dev-workflow.md）の同期が必要
 
 ### 将来の見直しトリガー
 

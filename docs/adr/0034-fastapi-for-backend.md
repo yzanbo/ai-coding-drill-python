@@ -14,7 +14,7 @@
 - **OpenAPI スキーマ自動生成**：[ADR 0006](./0006-json-schema-as-single-source-of-truth.md) の Pydantic-first SSoT 設計により、FastAPI 自動 OpenAPI 3.1 を Frontend 向け型生成パスの起点として運用できる
 - **非同期 I/O**：[ADR 0007](./0007-llm-provider-abstraction.md) で扱う LLM プロバイダ呼び出しは I/O 待ちが支配的。`async/await` ネイティブで並列性を引き出したい
 - **エコシステム成熟度**：採用市場 / 求人需要 / 公式 SDK 親和性。ポートフォリオで「採用判断ができる」見せ方ができる framework であること
-- **本プロジェクト規模**：小〜中規模（→ [.claude/CLAUDE.md コーディング規約：規模に応じた選定](../../.claude/CLAUDE.md#設計原則)）。Django REST Framework 級の重量級 framework は不要
+- **本プロジェクト規模**：小〜中規模（→ [AGENTS.md コーディング規約：規模に応じた選定](../../AGENTS.md#設計原則)）。Django REST Framework 級の重量級 framework は不要
 
 ## Decision（決定内容）
 

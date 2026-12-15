@@ -47,7 +47,7 @@ R0 の段階で依存関係の更新運用を決める必要がある。本リ�
 これに合わせて：
 
 - **`commitlint.config.mjs` の `scope-enum` に `deps-dev` を追加**（既存の `deps` と合わせて、Dependabot が `include: scope` で生成する `(deps)` / `(deps-dev)` の両 scope を許可）
-- **`.claude/CLAUDE.md` の scope 表に `deps-dev` を追加**（人間が手動 PR を書く時の参照）
+- **`AGENTS.md` の scope 表に `deps-dev` を追加**（人間が手動 PR を書く時の参照）
 
 ## Why（採用理由）
 
@@ -143,7 +143,7 @@ minor / patch は両エコシステムで自動 PR 化される（脆弱性修�
 
 - [.github/dependabot.yml](../../.github/dependabot.yml)：本 ADR の実装（SSoT）
 - [commitlint.config.mjs](../../commitlint.config.mjs)：`scope-enum` に `deps` / `deps-dev` を登録
-- [.claude/CLAUDE.md](../../.claude/CLAUDE.md)：scope 表（人間が手動 PR を書く時の参照）
+- [AGENTS.md](../../AGENTS.md)：scope 表（人間が手動 PR を書く時の参照）
 - [ADR 0021](./0021-r0-tooling-discipline.md)：補完ツールを R0 から導入（Dependabot もこの系譜）
 - [ADR 0026](./0026-github-actions-incremental-scope.md)：GitHub Actions の段階拡張（Dependabot は R0 構成の一部）
 - [ADR 0025](./0025-github-actions-as-ci-cd.md)：CI/CD ツールに GitHub Actions を採用

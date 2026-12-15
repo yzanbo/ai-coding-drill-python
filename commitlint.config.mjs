@@ -77,7 +77,7 @@ const config = {
     // type-enum:
     //   許可する type を明示。@commitlint/config-conventional の既定値も
     //   同じ 11 種だが、明示することで「このプロジェクトで何が使えるか」を
-    //   config 単独で読み取れるようにする（CLAUDE.md / commitlint 設定間の SSoT）。
+    //   config 単独で読み取れるようにする（AGENTS.md / commitlint 設定間の SSoT）。
     //   level=Error で未許可 type を弾く。
     "type-enum": [
       2,
@@ -98,7 +98,7 @@ const config = {
     ],
 
     // scope-enum:
-    //   scope を CLAUDE.md のブランチ命名規則（feature/<scope>/<name>）と整合させる。
+    //   scope を AGENTS.md のブランチ命名規則（feature/<scope>/<name>）と整合させる。
     //   モノレポの作業対象を機械的に把握できる（git log --grep="(api)" 等で絞り込み可）。
     //   level=Error で未許可 scope を弾く。
     "scope-enum": [

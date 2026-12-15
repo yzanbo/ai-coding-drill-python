@@ -92,8 +92,8 @@
 | Taskfile（go-task） | YAML ベースの Make 代替、checksum / 並列実行内蔵 | YAML のインデント事故、コメント運用が `mise` の TOML より弱い。tool 版数管理機能なし。`mise` の monorepo 対応に劣る |
 | `pnpm` scripts のまま（root `package.json` から `uv run` / `go test` を shell out） | 追加ツール不要 | TS Frontend 限定の `pnpm` が root を支配する**概念的な歪み**（[ADR 0036](./0036-frontend-monorepo-pnpm-only.md) で pnpm を Frontend 用途と確定したばかり）。tool 版数管理機能なし |
 | Turborepo 復活 | TS 側だけは戻す | [ADR 0036](./0036-frontend-monorepo-pnpm-only.md) で価値ドライバが効かないと判断したばかり、polyglot 横断機能は持たないため空席は埋まらない |
-| Bazel / Pants | 大規模 polyglot 向け build system | 本プロジェクト規模（小〜中）に対し**過剰**、CLAUDE.md「規模に応じた選定」原則違反。学習コストが mise の数倍 |
-| `direnv` + npm scripts + 別途 `pyenv` / `nvm` / `goenv` | 既存 OSS の組み合わせ | 4 ツール散逸、CLAUDE.md「言語標準ツール 1 本に揃える」原則違反。再現性も弱い |
+| Bazel / Pants | 大規模 polyglot 向け build system | 本プロジェクト規模（小〜中）に対し**過剰**、AGENTS.md「規模に応じた選定」原則違反。学習コストが mise の数倍 |
+| `direnv` + npm scripts + 別途 `pyenv` / `nvm` / `goenv` | 既存 OSS の組み合わせ | 4 ツール散逸、AGENTS.md「言語標準ツール 1 本に揃える」原則違反。再現性も弱い |
 
 ## Consequences（結果・トレードオフ）
 
